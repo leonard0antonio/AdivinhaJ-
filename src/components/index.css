@@ -1,0 +1,18 @@
+/* Reset básico para remover margens padrão do navegador */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  /* Cor de fundo baseada na imagem enviada */
+  background-color: #f5f6f8; 
+  /* Centraliza o conteúdo na tela inteira */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  color: #333;
+}

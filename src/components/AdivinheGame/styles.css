@@ -1,0 +1,206 @@
+/* Container principal responsivo */
+.game-container {
+  width: 95%;              /* Ocupa quase toda a largura em telas pequenas */
+  max-width: 450px;        /* Mantém o limite original em telas grandes */
+  margin: 20px auto;       /* Margens verticais menores para telas móveis */
+  padding: clamp(15px, 5vw, 30px); /* Padding dinâmico conforme o tamanho da tela */
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  box-sizing: border-box;  /* Evita que o padding quebre a largura */
+}
+
+/* Título estilizado e divertido */
+.title {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;         /* Permite que as letras do título quebrem linha se necessário */
+}
+.title span {
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: bold;
+  color: white;
+  font-size: clamp(0.9rem, 4vw, 1.2rem); /* Fonte diminui em telas pequenas */
+}
+.title span:nth-child(odd) {
+  background-color: #635fc7;
+  transform: rotate(-3deg);
+}
+.title span:nth-child(even) {
+  background-color: #f6c042;
+  transform: rotate(3deg);
+}
+.title span:nth-child(3n) {
+  background-color: #48c774;
+  transform: rotate(-1deg);
+}
+
+/* Barra de status (Tentativas e Refresh) */
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  color: #888;
+  font-size: 0.9rem;
+}
+.status-bar strong {
+  color: #f6c042;
+}
+.reset-btn {
+  background: none;
+  border: none;
+  color: #635fc7;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 5px;            /* Área de clique maior para mobile */
+}
+
+/* Caixa de dica */
+.hint-box {
+  background-color: #eeebff;
+  color: #554cb3;
+  padding: 15px;
+  border-radius: 8px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+.hint-box p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.hint-box strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 1rem;
+}
+
+/* Letras da palavra a ser adivinhada */
+.word-container {
+  display: flex;
+  justify-content: center;
+  gap: clamp(5px, 2vw, 10px); /* Espaço entre letras reduz no mobile */
+  margin-bottom: 30px;
+  flex-wrap: wrap;            /* CRUCIAL: Palavras longas quebram linha */
+}
+.letter-box {
+  width: clamp(35px, 11vw, 45px);  /* Tamanho flexível */
+  height: clamp(35px, 11vw, 45px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(1.2rem, 5vw, 1.5rem);
+  font-weight: bold;
+  background-color: #f4f5f7;
+  border-radius: 8px;
+  text-transform: uppercase;
+}
+.letter-box.revealed {
+  color: #2e7d32;
+  background-color: #e8f5e9;
+}
+
+/* Área de input do palpite */
+.guess-section {
+  margin-bottom: 30px;
+}
+.guess-section label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  color: #555;
+}
+.input-group {
+  display: flex;
+  gap: 10px;
+}
+.guess-input {
+  width: 50px;              /* Input fixo para uma letra */
+  height: 50px;
+  text-align: center;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  border: 2px solid #635fc7;
+  border-radius: 6px;
+  outline: none;
+  flex-shrink: 0;           /* Impede que o input amasse */
+}
+.confirm-btn {
+  flex-grow: 1;             /* Faz o botão ocupar o resto da largura */
+  background-color: #635fc7;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0 20px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+  min-height: 50px;         /* Facilita o toque em telas mobile */
+}
+.confirm-btn:hover {
+  background-color: #4b48a3;
+}
+.confirm-btn:active {
+  transform: scale(0.98);   /* Feedback visual ao clicar no celular */
+}
+.confirm-btn:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+/* Letras já utilizadas */
+.used-letters-section {
+  border-top: 1px solid #eee;
+  padding-top: 20px;
+}
+.used-letters-section p {
+  margin-top: 0;
+  font-size: 0.85rem;
+  color: #555;
+  margin-bottom: 10px;
+}
+.used-letters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.used-letter {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: bold;
+  border-radius: 4px;
+}
+.used-letter.correct {
+  border: 1px solid #48c774;
+  background-color: #eafff0;
+  color: #48c774;
+}
+.used-letter.wrong {
+  border: 1px solid #f6c042;
+  background-color: #fff8e1;
+  color: #d49a1d;
+}
+
+/* Ajustes finos para celulares muito pequenos */
+@media (max-width: 350px) {
+  .game-container {
+    padding: 12px;
+  }
+  .title {
+    gap: 2px;
+  }
+  .title span {
+    padding: 4px 8px;
+  }
+}
